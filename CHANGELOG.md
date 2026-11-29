@@ -4,6 +4,12 @@
 
 **Added**
 
+- Mach-O, thin, in `sniff()` — 64-bit and 32-bit magics in both byte orders. A
+  macOS binary used to come back `unknown` from a tool that names every other
+  format it meets. The fat/universal magic (`0xCAFEBABE`) is deliberately NOT
+  listed: it is also the first four bytes of every Java class file, so an
+  ambiguous header stays `unknown` rather than being guessed at.
+
 - Property-based round-trip tests with Hypothesis (roadmap CT-3) for split/join
   by part count and by part size, pack/unpack, and the full PNG filter matrix —
   five filters plus the adaptive choice, `bpp` 1–4. The push suite generates
@@ -25,6 +31,12 @@
   dependency. See `docs/RECIPES.md` and `examples/recipes/`.
 
 **Fixed**
+
+- `tests/test_sniff.py::test_the_running_interpreter_is_named` asserted `"elf"`
+  outright, so the two macOS legs of the CI matrix went red for being right
+  about the wrong platform — the same bytes are a Mach-O on `darwin` and a PE on
+  `win32`. It now expects the running platform's own format, and skips on a
+  platform it has no expectation for.
 
 - `kosh verify --quick` on a **tar** decompressed every member, the same defect
   CT-6 fixed for zip: the flag is documented as "structure only; do not
