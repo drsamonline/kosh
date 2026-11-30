@@ -50,6 +50,20 @@ Kosh must not become the engine. Concretely:
 | `kosh/cli.py` | Typer + Rich front end |
 | `kosh/ui/` | FastAPI server and a dependency-free single-page front end |
 
+### What arrives from smlz
+
+smlz is the browser archive tool and carries no binary decoders. When it meets a
+file it cannot read it names the member that can and links there. Three of those
+routes end in this workbench:
+
+| smlz says | kosh does |
+|---|---|
+| "kosh extracts a `.tar.xz` / `.tar.bz2` / `.tar.zst`" | extracts it, with Python's own decoders, through the tar path |
+| "kosh opens a CAB / XAR / cpio / LZH / ISO" | inspects it by magic — `kosh scan` — without unpacking |
+| "kosh will list the members of a RAR" | lists them; extraction is `unrar`'s job, and neither tool carries it |
+
+The canonical page for these boundaries is `compfactory/docs/FLEET.md`.
+
 ## 5. Hard rules
 
 - **Verify, don't assume.** Every artefact carries a hash; every consumer checks
