@@ -100,6 +100,15 @@ SIGNATURES: tuple[tuple[int, bytes, str], ...] = (
     (0, b"7z\xbc\xaf\x27\x1c", "7z"),
     (0, b"Rar!\x1a\x07", "rar"),
     (0, b"\x7fELF", "elf"),
+    # Mach-O, thin only. The 64-bit and 32-bit magics appear in both byte orders
+    # because a big-endian slice is a real thing a universal binary can hold. The
+    # fat/universal magic (0xCAFEBABE) is deliberately NOT listed: it is also the
+    # first four bytes of every Java class file, so naming it "macho" would misname
+    # a .class — "unknown" is the honest answer for an ambiguous header.
+    (0, b"\xcf\xfa\xed\xfe", "macho"),
+    (0, b"\xfe\xed\xfa\xcf", "macho"),
+    (0, b"\xce\xfa\xed\xfe", "macho"),
+    (0, b"\xfe\xed\xfa\xce", "macho"),
     (0, b"MZ", "pe"),
     (0, b"\x00asm", "wasm"),
     (0, b"fLaC", "flac"),

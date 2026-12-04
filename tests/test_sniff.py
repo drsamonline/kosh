@@ -109,9 +109,32 @@ def test_pdf_from_a_real_writer() -> None:
     assert sniff(HTML(string="<p>hi</p>").write_pdf()) == "pdf"
 
 
-def test_elf_is_the_running_interpreter() -> None:
+def test_the_running_interpreter_is_named() -> None:
+    """The interpreter binary is a real ELF, Mach-O or PE — whichever this host is.
+
+    It used to assert "elf" outright, which is a claim about Linux dressed up as a
+    claim about the code: on the macOS legs of the matrix the same bytes are a
+    Mach-O and the test went red for being right about the wrong platform.
+    """
     import sys
-    assert sniff(Path(sys.executable).read_bytes()[:4096]) == "elf"
+
+    expected = {"linux": "elf", "darwin": "macho", "win32": "pe"}.get(sys.platform)
+    if expected is None:
+        pytest.skip(f"no expectation for {sys.platform}")
+    assert sniff(Path(sys.executable).read_bytes()[:4096]) == expected
+
+
+def test_macho_is_named_in_both_byte_orders() -> None:
+    """A thin Mach-O, 64-bit and 32-bit, either endianness."""
+    for magic in (b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf",
+                  b"\xce\xfa\xed\xfe", b"\xfe\xed\xfa\xce"):
+        assert sniff(magic + b"\x07\x00\x00\x01" + b"\x00" * 60) == "macho"
+
+
+def test_a_java_class_is_not_called_macho() -> None:
+    """0xCAFEBABE opens both a fat Mach-O and a Java class file. Ambiguous is
+    "unknown", never a guess."""
+    assert sniff(b"\xca\xfe\xba\xbe\x00\x00\x00\x34" + b"\x00" * 60) == "unknown"
 
 
 def test_pe_needs_more_than_mz() -> None:
