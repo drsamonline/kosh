@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="kosh — The CHCE file workbench — split, squeeze, archive, verify and inspect files. CLI plus a local web UI." width="100%">
+  <img src="assets/readme/card.svg" alt="kosh: The CHCE file workbench - split, squeeze, archive, verify and inspect files. CLI plus a local web UI." width="100%">
 </p>
 <!-- visual:end -->
 
