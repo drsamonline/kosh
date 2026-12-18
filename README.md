@@ -9,7 +9,7 @@
 <p>
   <img alt="licence: MIT" src="docs/assets/badge-licence.svg">
   <img alt="python 3.10+" src="docs/assets/badge-python.svg">
-  <img alt="tests: 43 passed" src="docs/assets/badge-tests.svg">
+  <img alt="tests: 132 passed" src="docs/assets/badge-tests.svg">
   <img alt="offline: no network" src="docs/assets/badge-offline.svg">
   <img alt="version" src="docs/assets/badge-version.svg">
 </p>
