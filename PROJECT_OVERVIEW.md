@@ -88,7 +88,7 @@ this README's tables honest.
 
 | area | state |
 | --- | --- |
-| Engine, CLI, web UI | working; 43 tests pass |
+| Engine, CLI, web UI | working; 132 tests pass |
 | Container v2 (manifest digest) | shipped; v1 containers still read |
 | `verify`, `info`, `doctor`, `bench` | shipped |
 | CHCE stream detection | shipped (header only, by design) |
