@@ -109,6 +109,17 @@ kosh doctor                 # checks every codec with a live round-trip
 Python 3.10+. Wheels on Linux, macOS and Windows: Typer, Rich, Zstandard,
 Brotli, Zopfli, NumPy, FastAPI, Uvicorn.
 
+## Tests
+
+```
+pytest tests
+```
+
+**132 passed** with `weasyprint` installed; **131 passed, 1 skipped** without it — one test in
+`tests/test_sniff.py` calls `pytest.importorskip("weasyprint")`, because the PDF sniffing path needs it and
+nothing else does. Both numbers are true of the same suite; the difference is whether that optional package
+is on the machine.
+
 ## Commands
 
 | | |
